@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; 
+            background-color: #ffe6e9;
+            background-image: radial-gradient(#ffb3c1 15%, transparent 16%), radial-gradient(#ffb3c1 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            height: 100vh; 
+            overflow: hidden; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: 'Patrick Hand', cursive; 
+        }
+        
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 230, 233, 0.95); z-index: 1000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        #overlay h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: #d63384;
+            font-size: 3.5rem; 
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #fff;
+            text-align: center;
+        }
+        
+        .card-frame { 
+            width: 85%; 
+            max-width: 600px; 
+            height: 75vh; 
+            background-color: #fff; 
+            border-radius: 15px;
+            border: 8px solid white;
+            outline: 4px dashed #ff4d6d;
+            box-shadow: 0 20px 50px rgba(255, 77, 109, 0.3);
+            display: none; 
+            position: relative;
+            flex-direction: column;
+            overflow: visible;
+        }
+
+        .sticker { position: absolute; z-index: 20; font-size: 40px; pointer-events: none; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.1)); }
+        .sticker-tl { top: -25px; left: -20px; transform: rotate(-15deg); font-size: 50px; }
+        .sticker-tr { top: -30px; right: -15px; transform: rotate(20deg); }
+        .sticker-bl { bottom: 110px; left: -15px; transform: rotate(10deg); font-size: 30px; }
+        .sticker-br { bottom: 120px; right: -20px; transform: rotate(-10deg); font-size: 50px; }
+
+        .photo-area {
+            flex: 3;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px 10px 0 0;
+            background: #000;
+            margin: 5px;
+        }
+
+        .slide-img { 
+            position: absolute; 
+            width: 100%; height: 100%; 
+            object-fit: contain; 
+            opacity: 0; 
+            /* 12s duration ensures the zoom keeps going smoothly even on the 10s slide */
+            transition: opacity 1s ease-in-out, transform 12s linear; 
+            transform: scale(1);
+        }
+        .slide-img.active { opacity: 1; transform: scale(1.05); }
+
+        .caption-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px 20px;
+            background: #fff0f3;
+            border-radius: 0 0 10px 10px;
+            border-top: 2px dotted #ffccd5;
+        }
+
+        .caption-text {
+            font-family: 'Patrick Hand', cursive; 
+            font-size: 2.2rem; 
+            color: #d63384;
+            display: none;
+            animation: floatUp 1s ease-out;
+            line-height: 1.1;
+        }
+        
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .back-btn { 
+            position: fixed; top: 20px; left: 20px; 
+            background: white; color: #ff4d6d; 
+            padding: 10px 25px; text-decoration: none; 
+            border-radius: 30px; font-weight: bold; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            font-family: 'Fredoka', sans-serif;
+        }
+        
+        .play-btn { 
+            background: #ff4d6d; color: white; border: none; 
+            padding: 15px 40px; font-size: 24px; border-radius: 50px; 
+            cursor: pointer; font-family: 'Fredoka', sans-serif; 
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            transition: transform 0.2s;
+        }
+        .play-btn:hover { transform: scale(1.1); background: #e01e45; }
+
+        #bg-video { position: fixed; width: 1px; height: 1px; opacity: 0.01; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <h1>Our Love Story</h1>
+        <button class="play-btn" onclick="startMovie()">Play Memories ❤️</button>
+    </div>
+
+    <a href="index.html?page=gifts" class="back-btn">← Back</a>
+
+    <video id="bg-video" playsinline loop>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <div class="card-frame" id="movieBox">
+        
+        <div class="sticker sticker-tl">💖</div>
+        <div class="sticker sticker-tr">💌</div>
+        <div class="sticker sticker-bl">🐷</div>
+        <div class="sticker sticker-br">🧸</div>
+
+        <div class="photo-area">
+            <img src="hellothere.png" class="slide-img active">
+            <img src="hi.png" class="slide-img">
+            <img src="cute.png" class="slide-img">
+            <img src="beautiful.png" class="slide-img">
+            <img src="va.png" class="slide-img">
+            <img src="lotdt.png" class="slide-img">
+            <img src="cruise.png" class="slide-img">
+            <img src="target.png" class="slide-img">
+            <img src="food.png" class="slide-img">
+            <img src="cutieee.png" class="slide-img">
+            <img src="sleep.png" class="slide-img">
+            <img src="eyes.png" class="slide-img">
+            <img src="icecream.png" class="slide-img">
+            <img src="bear.png" class="slide-img">
+            <img src="match.png" class="slide-img">
+            <img src="funny.png" class="slide-img">
+            <img src="smile.png" class="slide-img">
+            <img src="gift.png" class="slide-img">
+            <img src="station.png" class="slide-img">
+            <img src="lotus.png" class="slide-img">
+            <img src="lotus2.png" class="slide-img">
+            <img src="lotus3.png" class="slide-img">
+            <img src="lotus4.png" class="slide-img">
+            <img src="birthday.png" class="slide-img">
+            <img src="vroom.png" class="slide-img">
+            <img src="soysauce.png" class="slide-img">
+            <img src="mocha.png" class="slide-img">
+            <img src="milk.png" class="slide-img">
+            <img src="cutepig.png" class="slide-img">
+        </div>
+
+        <div class="caption-area">
+            <div class="caption-text" style="display: block;">Hello there gorgeous</div>
+            <div class="caption-text">It started with a hi...</div>
+            <div class="caption-text">To forever and always.</div>
+            <div class="caption-text">You are my favorite person.</div>
+            <div class="caption-text">Gaming is always better with you</div>
+            <div class="caption-text">The best drama is the one I get to watch with you</div>
+            <div class="caption-text">My favorite vacation</div>
+            <div class="caption-text">You make my heart smile</div>
+            <div class="caption-text">Every meal tastes better with you</div>
+            <div class="caption-text">I want to do everything with you. I wouldn't want anybody else but you</div>
+            <div class="caption-text">Getting to see you sleep peacefully every night</div>
+            <div class="caption-text">Your beautiful eyes resemble the sunset</div>
+            <div class="caption-text">Remember this yummy ice cream we would eat everyday together? 🥰</div>
+            <div class="caption-text">To me, distance never mattered if it meant being with you</div>
+            <div class="caption-text">A lot of things we matched together over the years</div>
+            <div class="caption-text">Every funny moment with you reminds me how happy you make me</div>
+            <div class="caption-text">Your smile lightens up my entire world</div>
+            <div class="caption-text">I love everything you do out of your way to get for me</div>
+            <div class="caption-text">I can't wait to spend the rest of my life with you</div>
+            <div class="caption-text">Thinking of you reminds me of a Lotus Flower</div>
+            <div class="caption-text">It's not just because you're beautiful, though you are.</div>
+            
+            <div class="caption-text" data-duration="10000">It's because the lotus is a symbol of something pure and bright that manages to bloom perfectly, no matter what's happening around it.</div>
+            
+            <div class="caption-text">You bloom so beautifully that I wouldn't change a single petal.</div>
+            <div class="caption-text">I love every single thing about you, from the big moments we share</div>
+            <div class="caption-text">To the tiny details that makes you who you are, and I wouldn't change a single thing</div>
+            <div class="caption-text">I want to protect you for the rest of my life. I want to make you the happiest you can ever be.</div>
+            <div class="caption-text">Valentines is in 4 more days!</div>
+            <div class="caption-text">AND DON'T FORGET</div>
+            <div class="caption-text">I LOVE YOU!</div>
+        </div>
+
+    </div>
+
+    <script>
+        function startMovie() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('movieBox').style.display = 'flex';
+            
+            var video = document.getElementById("bg-video");
+            video.volume = 1.0; 
+            video.play().catch(e => console.log("Audio play error"));
+
+            showNextSlide();
+        }
+
+        let currentSlide = 0;
+        const images = document.querySelectorAll('.slide-img');
+        const texts = document.querySelectorAll('.caption-text');
+        const totalSlides = images.length;
+
+        function showNextSlide() {
+            // STOP LOGIC: If we have reached the last slide, STOP.
+            if (currentSlide >= totalSlides - 1) {
+                return; 
+            }
+
+            // Calculate duration for CURRENT slide
+            let duration = 8000;
+            if (texts[currentSlide].hasAttribute('data-duration')) {
+                duration = parseInt(texts[currentSlide].getAttribute('data-duration'));
+            }
+
+            setTimeout(() => {
+                // Hide current
+                images[currentSlide].classList.remove('active');
+                texts[currentSlide].style.display = 'none';
+
+                // Increment slide
+                currentSlide++;
+
+                // Show next
+                images[currentSlide].classList.add('active');
+                texts[currentSlide].style.display = 'block';
+
+                // Continue the loop
+                showNextSlide();
+
+            }, duration);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="clickSound" src="click.mp3"></audio>
+
+    <div class="hearts-container">
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+    </div>
+
+    <div class="container">
+        <div id="question-section">
+            <h1 class="header_text">Will you be my Valentine?</h1>
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXd0ODBlb3owbHcwcDhtbHl5MHg5eXgzczJ1b2c2YWxnbTA5eXU3ZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/fvN5KrNcKKUyX7hNIA/giphy.gif" alt="Cute Bear" class="gif">
+            <div class="buttons">
+                <button class="btn" id="yesBtn" onclick="playAudio(); nextPage()">Yes</button>
+                <button class="btn" id="noBtn" onmouseover="moveButton()" onclick="playAudio()">No</button>
+            </div>
+        </div>
+
+        <div id="success-section" style="display: none;">
+            <h1 class="header_text">Yay! I knew you'd say yes! ❤️</h1>
+            <p class="sub-text">I have three gifts for you. Click to open them!</p>
+            <div class="gift-container">
+                <div class="gift" onclick="playAndGo('movie.html')">🎬<br><span>Our Movie</span></div>
+                
+                <div class="gift" onclick="playAudio(); openModal('letterModal')">🪷<br><span>Flower</span></div>
+                
+                <div class="gift" onclick="playAudio(); openModal('reasonsModal')">🏺<br><span>Love Jar</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="letterModal" class="modal">
+        <div class="modal-content flower-modal-content">
+            <span class="close" onclick="playAudio(); closeModal('letterModal')">&times;</span>
+            
+            <h2 class="modal-title" style="color: white; text-shadow: 0 0 5px #ff69b4; margin-top: 20px;">For You...</h2>
+            
+            <div class="lotus-container">
+                <div class="lotus">
+                    <div class="petal p1"></div><div class="petal p2"></div><div class="petal p3"></div>
+                    <div class="petal p4"></div><div class="petal p5"></div><div class="petal p6"></div>
+                    <div class="petal p7"></div><div class="petal p8"></div><div class="petal p9"></div>
+                    <div class="lotus-center"></div>
+                </div>
+                <div class="glow"></div>
+            </div>
+            
+            <p style="color: white; font-family: 'Patrick Hand', cursive; font-size: 20px;">A beautiful lotus for my favorite person.</p>
+        </div>
+    </div>
+
+    <div id="reasonsModal" class="modal">
+        <div class="modal-content jar-modal">
+            <span class="close" onclick="playAudio(); closeModal('reasonsModal')">&times;</span>
+            
+            <h2 class="modal-title">Why I Love You</h2>
+            <div class="jar-container">
+                <div class="jar" id="jar">
+                    <div class="lid"></div>
+                    <div class="glass">
+                        <div class="paper-scraps"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="note-display" class="note-hidden">
+                <p id="reasonText">...</p>
+            </div>
+            <button class="btn" onclick="playAudio(); newReason()">Pull a Note 💌</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #ffe6e9;
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+}
+
+.container { text-align: center; z-index: 10; }
+
+.header_text {
+    font-family: 'Pacifico', cursive;
+    font-size: 55px;
+    color: #ff4d6d;
+    margin-bottom: 20px;
+}
+
+.sub-text {
+    font-family: 'Pacifico', cursive;
+    color: #ff758c;
+    font-size: 22px;
+}
+
+.gif {
+    max-width: 250px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.btn {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 22px;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+    transition: all 0.2s;
+}
+
+.btn:hover { background-color: #ef233c; transform: scale(1.05); }
+
+/* Gift Section */
+.gift-container { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+
+.gift {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    font-size: 45px;
+    cursor: pointer;
+    transition: transform 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid #ffccd5;
+}
+
+.gift:hover { transform: translateY(-10px); background-color: #fff0f3; }
+
+.gift span { font-size: 14px; color: #ff4d6d; display: block; margin-top: 10px; font-weight: bold; }
+
+/* Modals */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: 25px;
+    width: 80%;
+    max-width: 500px;
+    text-align: center;
+    position: relative;
+    border: 4px solid #ffccd5;
+}
+
+.modal-title { font-family: 'Pacifico', cursive; color: #ff4d6d; }
+
+.close {
+    position: absolute; right: 20px; top: 15px;
+    font-size: 30px; cursor: pointer; color: #ff4d6d;
+    z-index: 100;
+}
+
+/* HEARTS ANIMATION */
+.hearts-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+
+.heart {
+    position: absolute; bottom: -50px; background-color: rgba(255, 182, 193, 0.6);
+    height: 30px; width: 30px; 
+    transform: rotate(45deg); 
+    animation: float 8s infinite ease-in;
+}
+
+.heart::before, .heart::after {
+    content: ""; position: absolute; width: 30px; height: 30px;
+    background-color: inherit; border-radius: 50%;
+}
+.heart::before { top: -15px; left: 0; }
+.heart::after { left: -15px; top: 0; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(45deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(45deg) scale(1.5); opacity: 0; }
+}
+
+.heart:nth-child(1) { left: 10%; animation-duration: 6s; }
+.heart:nth-child(2) { left: 30%; animation-duration: 9s; }
+.heart:nth-child(3) { left: 50%; animation-duration: 7s; }
+.heart:nth-child(4) { left: 75%; animation-duration: 11s; }
+.heart:nth-child(5) { left: 90%; animation-duration: 8s; }
+
+/* --- LOVE JAR STYLES --- */
+
+.jar-modal {
+    background: linear-gradient(to bottom, #fff0f3, #ffffff);
+    border: 5px solid #ffccd5;
+    max-width: 400px;
+}
+
+.jar-container {
+    height: 180px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.jar {
+    width: 120px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.4);
+    border: 4px solid #ff8fa3;
+    border-radius: 20px 20px 40px 40px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(255, 143, 163, 0.2) inset;
+    transition: transform 0.2s;
+    cursor: pointer;
+}
+
+.jar.shake { animation: shake 0.5s; }
+
+@keyframes shake {
+    0% { transform: rotate(0deg); } 25% { transform: rotate(5deg); }
+    50% { transform: rotate(0deg); } 75% { transform: rotate(-5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.lid {
+    width: 130px;
+    height: 25px;
+    background: #ff4d6d;
+    position: absolute;
+    top: -20px;
+    left: -9px;
+    border-radius: 10px;
+    box-shadow: 0 4px 5px rgba(0,0,0,0.1);
+}
+
+.paper-scraps {
+    width: 100%; height: 100%;
+    background-image: 
+        radial-gradient(#ffcdb2 20%, transparent 20%),
+        radial-gradient(#bdb2ff 20%, transparent 20%),
+        radial-gradient(#a0c4ff 20%, transparent 20%);
+    background-position: 10px 10px, 40px 50px, 80px 20px;
+    background-size: 30px 30px;
+    opacity: 0.6;
+}
+
+.note-hidden { display: none; }
+
+.paper-note {
+    display: block;
+    background-color: #fff9c4;
+    color: #555;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 24px;
+    padding: 20px;
+    margin: 10px auto 20px;
+    width: 80%;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+    transform: rotate(-2deg);
+    animation: popOut 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-top: 10px solid rgba(255,255,255,0.3);
+}
+
+@keyframes popOut {
+    0% { transform: scale(0) rotate(0deg); opacity: 0; }
+    100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+}
+
+/* --- LOTUS ANIMATION STYLES (Restored) --- */
+
+.flower-modal-content {
+    background: linear-gradient(to bottom, #2c0e18, #5e2838); /* Dark romantic background */
+    border: 4px solid #ff9ce6;
+    color: white;
+    width: 90%;
+    max-width: 500px;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+}
+
+.lotus-container {
+    height: 200px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Lotus Wrapper */
+.lotus {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    animation: floatFlower 3s ease-in-out infinite;
+}
+
+@keyframes floatFlower {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Petal Styles */
+.petal {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 30px;
+    height: 60px;
+    background: linear-gradient(to top, #ff69b4, #fff0f5);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    transform-origin: bottom center;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+    opacity: 0.9;
+}
+
+/* Petal Layers */
+.p1 { transform: translateX(-50%) rotate(0deg); height: 70px; background: #d63384; z-index: 1; animation: bloom1 2s ease-out forwards; }
+.p2 { transform: translateX(-50%) rotate(60deg); height: 70px; background: #d63384; z-index: 1; animation: bloom2 2s ease-out forwards; }
+.p3 { transform: translateX(-50%) rotate(-60deg); height: 70px; background: #d63384; z-index: 1; animation: bloom3 2s ease-out forwards; }
+
+.p4 { transform: translateX(-50%) rotate(30deg); height: 65px; z-index: 2; animation: bloom4 2.2s ease-out forwards; }
+.p5 { transform: translateX(-50%) rotate(-30deg); height: 65px; z-index: 2; animation: bloom5 2.2s ease-out forwards; }
+.p6 { transform: translateX(-50%) rotate(90deg); height: 65px; z-index: 2; animation: bloom6 2.2s ease-out forwards; }
+
+.p7 { transform: translateX(-50%) rotate(-90deg); height: 55px; background: #fff; z-index: 3; animation: bloom7 2.4s ease-out forwards; }
+.p8 { transform: translateX(-50%) rotate(15deg); height: 55px; background: #fff; z-index: 3; animation: bloom8 2.4s ease-out forwards; }
+.p9 { transform: translateX(-50%) rotate(-15deg); height: 55px; background: #fff; z-index: 3; animation: bloom9 2.4s ease-out forwards; }
+
+.lotus-center {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #ffd700, #ffa500);
+    border-radius: 50%;
+    z-index: 4;
+    box-shadow: 0 0 15px #ffd700;
+}
+
+.glow {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    animation: pulseGlow 3s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.2); }
+}
+
+@keyframes bloom1 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(0deg) scale(1); } }
+@keyframes bloom2 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(60deg) scale(1); } }
+@keyframes bloom3 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(-60deg) scale(1); } }
+@keyframes bloom4 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(30deg) scale(1); } }
+@keyframes bloom5 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(-30deg) scale(1); } }
+@keyframes bloom6 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(90deg) scale(1); } }
+@keyframes bloom7 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(-90deg) scale(1); } }
+@keyframes bloom8 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(45deg) scale(1); } }
+@keyframes bloom9 { 0% { transform: translateX(-50%) scale(0); } 100% { transform: translateX(-50%) rotate(-45deg) scale(1); } }
